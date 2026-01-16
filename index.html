@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إذاعة القران الكريم من القاهرة</title>
+    <style>
+        /* إعدادات الخطوط والألوان الأساسية */
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #0f4c3a; /* أخضر إسلامي داكن */
+            --secondary-color: #c5a059; /* ذهبي هادئ */
+            --bg-color: #f7f9f7; /* أبيض مائل للخضرة الفاتحة جداً */
+            --text-color: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230f4c3a' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* الحاوية الرئيسية للمشغل */
+        .player-container {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(15, 76, 58, 0.15);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* زخرفة إسلامية علوية */
+        .player-container::before {
+            content: "﷽";
+            font-family: 'Reem Kufi', sans-serif;
+            display: block;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-family: 'Reem Kufi', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 2.2rem;
+        }
+
+        p.subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        /* تصميم مشغل الصوت */
+        .audio-visualizer {
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 2rem;
+        }
+
+        .bar {
+            width: 6px;
+            background-color: var(--secondary-color);
+            border-radius: 3px;
+            height: 10px;
+            transition: height 0.2s ease;
+        }
+
+        .playing .bar {
+            animation: bounce 1s infinite ease-in-out;
+        }
+        
+        /* تأثيرات حركة الموجات الصوتية */
+        @keyframes bounce {
+            0%, 100% { height: 10px; }
+            50% { height: 40px; }
+        }
+        .bar:nth-child(1) { animation-delay: 0.1s; }
+        .bar:nth-child(2) { animation-delay: 0.3s; }
+        .bar:nth-child(3) { animation-delay: 0.5s; }
+        .bar:nth-child(4) { animation-delay: 0.2s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+
+        /* زر التشغيل */
+        .control-btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(15, 76, 58, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            background-color: #146c52;
+        }
+
+        .status-text {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            min-height: 1.5rem;
+        }
+
+        /* تذييل الصفحة */
+        footer {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="player-container">
+        <h1>إذاعة القران الكريم</h1>
+        <p class="subtitle">بث مباشر من القاهرة</p>
+
+        <div class="audio-visualizer" id="visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <audio id="radio-stream" preload="none">
+            <source src="https://n13.radiojar.com/8s5u5tpdtwzuv?rj-ttl=5&rj-tok=AAABk6shqpUAmERj_dQaKuFSRw" type="audio/mpeg">
+            متصفحك لا يدعم مشغل الصوت.
+        </audio>
+
+        <button class="control-btn" id="play-btn" onclick="togglePlay()">
+            ▶
+        </button>
+
+        <div class="status-text" id="status">اضغط للتشغيل</div>
+
+        <footer>
+            <p>وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا لَعَلَّكُمْ تُرْحَمُونَ</p>
+        </footer>
+    </div>
+
+    <script>
+        const audio = document.getElementById('radio-stream');
+        const playBtn = document.getElementById('play-btn');
+        const visualizer = document.getElementById('visualizer');
+        const statusText = document.getElementById('status');
+        let isPlaying = false;
+
+        function togglePlay() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '▶'; // رمز التشغيل
+                visualizer.classList.remove('playing');
+                statusText.textContent = "تم الإيقاف المؤقت";
+                statusText.style.color = "#888";
+            } else {
+                audio.play().then(() => {
+                    playBtn.innerHTML = '⏸'; // رمز الإيقاف
+                    visualizer.classList.add('playing');
+                    statusText.textContent = "جاري البث المباشر...";
+                    statusText.style.color = "#c5a059";
+                }).catch(error => {
+                    console.error("Error playing audio:", error);
+                    statusText.textContent = "جاري الاتصال بالبث...";
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // التعامل مع حالة تحميل البث
+        audio.onwaiting = function() {
+            statusText.textContent = "جاري التحميل...";
+        };
+
+        audio.onplaying = function() {
+            statusText.textContent = "جاري البث المباشر";
+            statusText.style.color = "#c5a059";
+            playBtn.innerHTML = '⏸';
+            visualizer.classList.add('playing');
+            isPlaying = true;
+        };
+    </script>
+</body>
+</html>
